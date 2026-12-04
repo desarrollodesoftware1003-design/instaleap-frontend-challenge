@@ -72,6 +72,15 @@ Decidí mantener fija la columna de acciones mediante `position: sticky`, conser
 
 También ajusté el ancho de esta columna para mantener los botones uno al lado del otro, como en la versión de escritorio.
 
+### Pruebas unitarias
+
+Durante la ejecución de las pruebas encontré un error de tipado en el archivo table.spec.ts, debido a que la prueba generada inicialmente no contemplaba el tipo genérico de Table.
+
+Corregí las declaraciones utilizando `Table<unknown>`, ya que la prueba de creación del componente no requiere una estructura de datos específica.
+
+Después de realizar este ajuste, ejecuté nuevamente las pruebas y obtuve 10 resultados satisfactorios, incluyendo las pruebas de comportamiento del componente Button.
+
+
 ## 3. Decisiones de diseño
 
 Elegí una interfaz oscura con verde lima como color principal, tomando como referencia los portales y la ambientación tecnológica de Rick and Morty.

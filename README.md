@@ -21,6 +21,7 @@ La aplicación permite consultar personajes, episodios y ubicaciones, filtrar pe
 
 El workspace está dividido en dos proyectos:
 
+```text
 projects/
 ├── ui-lib/
 │   └── src/
@@ -28,11 +29,12 @@ projects/
 │       │   ├── button/
 │       │   ├── card/
 │       │   ├── select/
-│       │   |_ table/
-│       |_ public-api.ts
-|_ demo-app/
+│       │   └── table/
+│       └── public-api.ts
+└── demo-app/
     └── src/
         └── app/
+```
  
 ### ui-lib
 
@@ -100,7 +102,7 @@ Los componentes pueden importarse desde la API pública:
 import { Button, Card, Select, Table } from 'ui-lib';
 ```
 
-El componente consumidor debe incluir los componentes que utilicé en su arreglo de imports.
+El componente consumidor debe incluir los componentes que necesite en su arreglo de imports
 
 ### Button — ui-button
 
@@ -290,6 +292,29 @@ Durante las pruebas en dispositivos móviles, identifiqué que los botones Ver y
 Decidí mantener fija la columna de acciones en pantallas pequeñas, permitiendo consultar las demás columnas mediante desplazamiento horizontal.
 
 En los modales, limité la altura de las listas de registros asociados para evitar que el contenido ocupara demasiado espacio.
+
+
+## Pruebas unitarias
+
+Utilicé Vitest para comprobar el comportamiento del componente Button.
+
+Las pruebas verifican:
+
+- Creación del componente.
+- Visualización del texto recibido.
+- Emisión del evento clicked.
+- Bloqueo de la interacción cuando está deshabilitado.
+- Bloqueo de la interacción durante la carga.
+- Visualización del indicador de carga.
+
+Para ejecutar las pruebas de la librería:
+
+```bash
+ng test ui-lib --watch=false
+```
+
+Resultado: 10 pruebas aprobadas en 5 archivos, incluyendo las pruebas básicas generadas por Angular.
+
 
 ## API utilizada
 
