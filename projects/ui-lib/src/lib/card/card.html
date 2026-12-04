@@ -1,0 +1,25 @@
+<div class="bg-[#101820] text-slate-100 rounded-xl p-5"
+     [class]="clasesElevacion()">
+
+<header class="mb-4 border-b border-[#293C38] pb-4">
+    <button type="button" class="block w-full text-left rounded-md hover:text-lime-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400"
+     (click)="headerClicked.emit()">
+     
+    <span class="block text-xl font-bold text-lime-400">
+        {{ title() }}
+    </span>
+    
+    @if (subtitle()) {
+       <span class="block text-sm text-slate-400 mt-1">
+        {{ subtitle() }}
+    </span>
+    }
+
+    </button>
+</header>
+
+
+<div class="leading-relaxed">
+    <ng-content></ng-content>
+</div>
+</div>

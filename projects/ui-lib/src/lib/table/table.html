@@ -1,0 +1,73 @@
+@if (!loading() && errorMessage()) {
+  <div class="flex flex-col items-center justify-center gap-3 py-16 px-4 bg-red-950/20 border border-red-500/30 rounded-xl" role="alert">
+    <span class="text-5xl" aria-hidden="true">⚠️</span>
+    <h3 class="text-xl font-semibold text-red-400">Error de conexión</h3>
+    <p class="text-slate-300 text-center">{{ errorMessage() }}</p>
+  </div>
+
+} @else if (!loading() && rows().length === 0) {
+  <div class="flex flex-col items-center justify-center gap-3 py-16 px-4 bg-[#101820] border border-[#293C38] rounded-xl">
+    <span class="text-5xl" aria-hidden="true">🛸</span>
+    <h3 class="text-xl font-semibold text-lime-400">No encontramos resultados</h3>
+    <p class="text-slate-400 text-center">{{ emptyMessage() }}</p>
+  </div>
+
+} @else {
+  <div class="w-full overflow-x-auto rounded-xl border border-[#293C38] bg-[#101820]">
+    <table class="w-full min-w-[640px] table-fixed text-left text-sm">
+      <thead class="bg-lime-400/10 text-lime-400 uppercase text-xs tracking-widest border-b-2 border-lime-400/40">
+        <tr>
+          @for (column of columns(); track column.key) {
+            <th scope="col" class="px-5 py-4 font-bold text-center first:text-left first:pl-12">
+              {{ column.header }}
+            </th>
+          }
+          <th scope="col" class="px-2 md:px-5 py-4 font-bold text-center sticky right-0 md:static w-40 md:w-auto bg-[#1E2B20] md:bg-transparent">
+            Acciones
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @if (loading()) {
+          @for (fila of [1, 2, 3, 4, 5]; track fila) {
+            <tr class="animate-pulse border-b border-[#293C38]">
+              @for (column of columns(); track column.key) {
+                <td class="px-5 py-4">
+                  <div class="h-4 w-3/4 bg-slate-700 rounded mx-auto"></div>
+                </td>
+              }
+              <td class="px-2 md:px-5 py-4 sticky right-0 md:static bg-[#101820] md:bg-transparent">
+                <div class="flex items-center justify-center gap-2 flex-nowrap md:flex-wrap">
+                <div class="h-8 w-12 bg-slate-700 rounded"></div>
+                <div class="h-8 w-20 bg-slate-700 rounded"></div>
+               </div>
+              </td>
+            </tr>
+          }
+        } @else {
+          @for (row of rows(); track $index) {
+            <tr class="border-b border-[#293C38] last:border-b-0 even:bg-[#141E25] hover:bg-[#192329] transition-colors">
+              @for (column of columns(); track column.key) {
+                <td class="px-5 py-4 text-slate-200 text-center first:text-left first:pl-12 break-words">
+                  {{ obtenerValor(row, column.key) }}
+                </td>
+              }
+              <td class="px-2 md:px-5 py-4 sticky right-0 md:static bg-[#101820] md:bg-transparent">
+                <div class="flex items-center justify-center gap-2 flex-nowrap md:flex-wrap">
+                  <ui-button label="Ver" variant="secondary" size="sm"
+                    (clicked)="actionTriggered.emit({ action: 'view', row: row })">
+                  </ui-button>
+
+                  <ui-button label="Eliminar" variant="danger" size="sm"
+                    (clicked)="actionTriggered.emit({ action: 'delete', row: row })">
+                  </ui-button>
+                </div>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+}
