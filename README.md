@@ -8,6 +8,12 @@ El proyecto busca separar los componentes visuales de la lógica de negocio, per
 
 La aplicación permite consultar personajes, episodios y ubicaciones, filtrar personajes por estado y visualizar la información detallada de cada registro.
 
+## Demo en línea
+
+La aplicación se encuentra desplegada en Netlify.
+
+[Acceder a Rick & Morty Explorer](https://instaleap-rick-morty-explorer.netlify.app)
+
 ## Tecnologías utilizadas
 
 - Angular

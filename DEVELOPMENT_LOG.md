@@ -178,3 +178,15 @@ Ambas compilaciones finalizaron correctamente, sin errores ni advertencias repor
 Revisé la configuración de TypeScript para confirmar que el modo estricto estuviera habilitado y realicé una búsqueda en los archivos TypeScript para comprobar que no hubiera usos explícitos de `any`.
 
 Las pruebas de los estados visuales se realizaron de forma manual, utilizando valores temporales que posteriormente fueron retirados para conservar el funcionamiento normal de la aplicación.
+
+## Despliegue en Netlify
+
+Decidí desplegar la aplicación en Netlify para facilitar su acceso y evaluación sin necesidad de instalar el proyecto localmente.
+
+Durante el primer despliegue encontré un inconveniente debido a que Netlify seleccionaba automáticamente ui-lib como proyecto principal.
+
+Para solucionarlo, configuré la variable de entorno ANGULAR_PROJECT con el valor demo-app y establecí el comando de compilación para construir primero la librería y después la aplicación.
+
+También configuré la misma versión de Node.js utilizada durante el desarrollo local (24.18.0).
+
+Después de realizar estos ajustes, el despliegue se completó correctamente.
