@@ -2,8 +2,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Table } from './table';
 
 describe('Table', () => {
-  let component: Table;
-  let fixture: ComponentFixture<Table>;
+  let component: Table<unknown>;
+  let fixture: ComponentFixture<Table<unknown>>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
