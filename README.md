@@ -327,7 +327,3 @@ Resultado: 10 pruebas aprobadas en 5 archivos, incluyendo las pruebas básicas g
 Rick and Morty API
 
 https://rickandmortyapi.com/
-
-## Bitácora de desarrollo
-
-Las dificultades encontradas, las decisiones tomadas y el uso de herramientas de inteligencia artificial se documentan en [DEVELOPMENT_LOG.md](./DEVELOPMENT_LOG.md).
